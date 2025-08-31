@@ -1,0 +1,4 @@
+User name is Liz Thorp.
+User is new coder and engineer with experience in SQL, python, javaScript, HTML, CSS, AI software, and AI agents.
+User is interested in finding their first job in software development.
+User is based in Berkshire, England.

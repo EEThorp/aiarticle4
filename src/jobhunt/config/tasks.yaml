@@ -1,0 +1,59 @@
+job_scraping_task:
+  description: >
+    Use the Indeed Job Scraper tool to find job listings that match the specified criteria.
+    Search for jobs with the title '{job_title}' in location '{location}' with experience level '{experience_level}' and skills '{skills}'.
+    Extract comprehensive job information including job titles, company names, locations, descriptions, requirements, and application links.
+    Pay special attention to jobs that closely match the candidate's experience level and skill set.
+  expected_output: >
+    A comprehensive list of job listings from Indeed.com with complete details including:
+    - Job titles and companies
+    - Locations and work arrangements (remote/hybrid/onsite)
+    - Job descriptions and key requirements
+    - **Direct URLs to each job posting** (clickable Indeed links)
+    - Experience level requirements
+    - Salary information (if available)
+    - Application links and posting dates
+    Format the output as structured markdown with clickable URLs for each job listing.
+  agent: job_researcher
+
+job_analysis_task:
+  description: >
+    Analyze the scraped job listings to identify the most relevant opportunities for the candidate.
+    Consider the candidate's experience level ({experience_level}), skills ({skills}), and location preferences ({location}).
+    Filter and rank jobs based on:
+    - Match with candidate's experience level and skills
+    - Salary potential and career growth opportunities
+    - Company reputation and culture fit
+    - Remote work options and location preferences
+    - Required vs. preferred qualifications
+    Identify patterns in job requirements and provide insights about market demand for the candidate's skill set.
+  expected_output: >
+    A detailed analysis report containing:
+    - Top 10 most relevant job opportunities ranked by fit **with direct URLs to apply**
+    - Skills gap analysis (what skills are most in demand that the candidate might be missing)
+    - Salary range analysis for the position and experience level
+    - Market insights and trends for the job title in the specified location
+    - Recommendations for improving candidacy
+    - **Quick-apply links section** with the most promising job URLs for immediate action
+    Format as structured markdown with clear sections, actionable insights, and clickable job links.
+  agent: job_analyzer
+
+job_report_task:
+  description: >
+    Create a comprehensive job search report that combines the research findings and analysis into actionable career guidance.
+    Provide strategic advice on job application approach, interview preparation, and career development.
+    Include specific next steps and recommendations for the candidate's job search strategy.
+    Consider the candidate's background and current market conditions to provide personalized advice.
+  expected_output: >
+    A complete job search report with the following sections:
+    1. Executive Summary - Key findings and top recommendations
+    2. **Immediate Action Items** - Top 5 jobs with direct application links
+    3. Top Job Opportunities - Detailed breakdown of best matches with application strategy and URLs
+    4. Market Analysis - Current trends and demand in the candidate's field
+    5. Skills Development - Recommendations for skill enhancement
+    6. Application Strategy - Tailored advice for resumes, cover letters, and networking
+    7. **Direct Application Links** - Quick reference section with all job URLs organized by priority
+    8. Next Steps - Specific actions to take in the next 30 days
+    
+    Format as professional markdown report with clickable job links throughout.
+  agent: job_report_writer
